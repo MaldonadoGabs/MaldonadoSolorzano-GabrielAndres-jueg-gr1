@@ -137,6 +137,34 @@
   footer .wrap { display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
   footer a { color: var(--turquesa); }
 
+  /* Contenido ampliado del GDD */
+  .subh { color: var(--terracota); font-size: 13px; letter-spacing: 2px; text-transform: uppercase; margin: 26px 0 10px; border-bottom: 2px solid var(--cuero); padding-bottom: 6px; }
+  .subh:first-child { margin-top: 0; }
+  .tabla { width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 18px; }
+  .tabla th { background: var(--noche); color: var(--oro); text-align: left; padding: 9px; border: 2px solid var(--cuero); letter-spacing: 1px; text-transform: uppercase; font-size: 11px; }
+  .tabla td { background: #22273B; color: var(--acero); padding: 9px; border: 2px solid var(--cuero); vertical-align: top; }
+  .tabla td:first-child { color: var(--hielo); font-weight: bold; white-space: nowrap; }
+  .tabla tr:nth-child(even) td { background: #1E2337; }
+  .badge { display: inline-block; background: var(--verde); color: var(--noche); border: 2px solid var(--negro); padding: 1px 6px; font-size: 10px; text-transform: uppercase; letter-spacing: 1px; }
+  .badge.fuera { background: var(--piedra); }
+  .badge.jefe { background: var(--cochinilla); color: var(--hueso); }
+  .flujo { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; margin: 8px 0 22px; }
+  .paso { background: var(--noche); border: 3px solid var(--turquesa); box-shadow: 4px 4px 0 var(--negro); padding: 10px 14px; text-align: center; min-width: 150px; font-size: 12px; }
+  .paso b { display: block; color: var(--oro); letter-spacing: 2px; margin-bottom: 4px; }
+  .flecha { color: var(--oro); font-size: 22px; font-weight: bold; }
+  .niveles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  .nivel { background: var(--noche); border: 3px solid var(--piedra); box-shadow: 4px 4px 0 var(--negro); padding: 14px; }
+  .nivel .num { color: var(--oro); font-size: 11px; letter-spacing: 2px; }
+  .nivel h3 { font-size: 13px; color: var(--hielo); margin: 6px 0 10px; text-transform: uppercase; }
+  .nivel p { font-size: 11px; color: var(--acero); margin: 0 0 6px; }
+  .nivel .jefe-nombre { color: var(--cochinilla); font-weight: bold; }
+  .reglas { columns: 2; column-gap: 28px; font-size: 12px; margin-top: 16px; }
+  .reglas li { break-inside: avoid; margin-bottom: 6px; color: var(--hielo); }
+  .nota { font-size: 12px; color: var(--hielo); border-left: 5px solid var(--terracota); padding-left: 12px; margin: 16px 0 0; }
+
+  @media (max-width: 900px) {
+    .niveles { grid-template-columns: repeat(2, 1fr); }
+  }
   @media (max-width: 820px) {
     .hero, .dos-columnas, .legal-grid { grid-template-columns: 1fr; }
     .cards { grid-template-columns: 1fr 1fr; }
@@ -155,6 +183,9 @@
     <div class="brand">EL ÚLTIMO <span>AUQUI</span></div>
     <nav>
       <a href="#historia">Historia</a>
+      <a href="#diseno">Diseño</a>
+      <a href="#niveles">Niveles</a>
+      <a href="#combate">Combate</a>
       <a href="#caracteristicas">Características</a>
       <a href="#controles">Controles</a>
       <a href="#legal">Legal</a>
@@ -257,8 +288,159 @@
     </div>
   </section>
 
+  <section id="diseno">
+    <div class="panel">
+      <h2><b>02</b> · El diseño: pilares, bucle y reglas</h2>
+      <h3 class="subh">Pilares MDA</h3>
+      <table class="tabla">
+        <thead><tr><th>Pilar</th><th>Mecánica</th><th>Dinámica</th><th>Emoción</th></tr></thead>
+        <tbody>
+          <tr><td>Prepararse es combatir</td><td>Armas, armaduras y 3 ranuras de cartas</td><td>Estudiar al enemigo y ajustar el equipo tras fallar</td><td><b>Astucia:</b> «gané porque planifiqué»</td></tr>
+          <tr><td>Agilidad contra acero</td><td>Apuntado en 8 direcciones, rodar, trepar y colgarse</td><td>Moverse sin parar y usar la altura</td><td><b>Tensión y dominio</b> del cuerpo</td></tr>
+          <tr><td>La montaña es tu aliada</td><td>Terreno interactivo: rocas, puentes, agua y niebla</td><td>Volver el escenario contra un ejército superior</td><td><b>Resistencia heroica:</b> David contra Goliat</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="subh">Bucle jugable</h3>
+      <div class="flujo">
+        <div class="paso"><b>1 · PREPARAR</b>Informe del jefe, equipo y 3 cartas</div><span class="flecha">→</span>
+        <div class="paso"><b>2 · AVANZAR</b>Plataformeo, combate y recolección</div><span class="flecha">→</span>
+        <div class="paso"><b>3 · DERROTAR</b>Jefe del nivel</div><span class="flecha">→</span>
+        <div class="paso"><b>4 · MEJORAR</b>Recompensas y forja</div>
+      </div>
+      <table class="tabla">
+        <thead><tr><th>Escala</th><th>Duración</th><th>Ciclo</th></tr></thead>
+        <tbody>
+          <tr><td>Momento a momento</td><td>5–15 s</td><td>Leer amenaza → esquivar o cubrirse → contraatacar</td></tr>
+          <tr><td>Encuentro</td><td>1–3 min</td><td>Explorar → superar obstáculos → limpiar zona → checkpoint</td></tr>
+          <tr><td>Nivel</td><td>10–15 min</td><td>Preparar → avanzar → jefe → mejorar</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="subh">Reglas innegociables</h3>
+      <ul class="reglas">
+        <li>Ningún equipo es obligatorio: todo jefe se puede vencer con cualquier combinación.</li>
+        <li>Todo ataque se anuncia con una señal visual y sonora de al menos 0,4 s.</li>
+        <li>El equipo cambia la forma de jugar: cada pieza tiene una ventaja y un costo.</li>
+        <li>Máximo 3 cartas por nivel, elegidas antes de empezar; no se cambian en partida.</li>
+        <li>El control responde primero: ninguna animación decorativa retrasa salto o esquiva.</li>
+        <li>El mundo andino no es decorado: referentes investigados y licencias de ficción declaradas.</li>
+      </ul>
+      <p class="nota">Volver al checkpoint restaura las cartas a como estaban al activarlo. Si se activó la arena del jefe, el reintento empieza allí. Cambiar equipo reinicia el nivel.</p>
+    </div>
+  </section>
+
+  <section id="niveles">
+    <div class="panel">
+      <h2><b>03</b> · La campaña: cinco niveles</h2>
+      <table class="tabla">
+        <thead><tr><th>#</th><th>Nivel</th><th>Aprende / combina</th><th>Obstáculos</th><th>Jefe</th><th>Recompensa</th></tr></thead>
+        <tbody>
+          <tr><td>1 <span class="badge">Jugable</span></td><td>Costa de Tumbes</td><td>Moverse, saltar, honda y cartas</td><td>Muelles frágiles, barriles</td><td>Pedro de Candía</td><td>Carta Galga, conjunto de la puna</td></tr>
+          <tr><td>2 <span class="badge fuera">Visión</span></td><td>Pasos nevados</td><td>Cornisas, hielo y frío</td><td>Aludes, puentes colgantes</td><td>Diego de Almagro</td><td>Champi, chuqui, conjunto de la selva, carta Niebla</td></tr>
+          <tr><td>3 <span class="badge fuera">Visión</span></td><td>Río de la Amazonía</td><td>Nado y plataformas móviles</td><td>Corrientes, dardos, fuego</td><td>Francisco de Orellana</td><td>Ayllu</td></tr>
+          <tr><td>4 <span class="badge fuera">Visión</span></td><td>Cajamarca sitiada</td><td>Cobertura, altura y combate</td><td>Patrullas, caballería, torres</td><td>Francisco Pizarro</td><td>Carta Pututu, illa del Cóndor</td></tr>
+          <tr><td>5 <span class="badge fuera">Visión</span></td><td>La flota del Almirante</td><td>Examen final de todo</td><td>Cubiertas inestables, cañones, tormenta</td><td>Cristóbal Colón</td><td>Final de la campaña</td></tr>
+        </tbody>
+      </table>
+      <p class="nota">La curva presenta cada idea en un espacio seguro, la pone a prueba, la combina y la exige contra el jefe. <b>El prototipo entrega únicamente el nivel 1</b>; los niveles 2–5 forman parte de la visión completa del GDD.</p>
+      <div class="niveles" style="margin-top:20px">
+        <div class="nivel"><span class="num">01 / TUMBES</span><h3>Tutorial y cañones</h3><p>Muelles, cornisas y el primer rodelero.</p><p class="jefe-nombre">Candía · 300 HP</p></div>
+        <div class="nivel"><span class="num">02 / PUNA</span><h3>Frío y aludes</h3><p>Rocas que derriban al jefe si caen sobre él.</p><p class="jefe-nombre">Almagro · 450 HP</p></div>
+        <div class="nivel"><span class="num">03 / AMAZONÍA</span><h3>Río y velas</h3><p>Incendia las velas para bajar al enemigo.</p><p class="jefe-nombre">Orellana · 500 HP</p></div>
+        <div class="nivel"><span class="num">04 / CAJAMARCA</span><h3>Caballería y torres</h3><p>El ayllu derriba al caballo; el champi rompe la coraza.</p><p class="jefe-nombre">Pizarro · 650 HP</p></div>
+        <div class="nivel"><span class="num">05 / FLOTA</span><h3>Examen final</h3><p>Tres fases: pólvora, mástil y brújula dorada.</p><p class="jefe-nombre">Colón · 800 HP</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="combate">
+    <div class="panel">
+      <h2><b>04</b> · Sistema de combate</h2>
+      <p>Amaru lleva <b>1 arma cuerpo a cuerpo + la honda</b>, con un tipo de proyectil elegido antes del nivel. Cuenta con <b>100 de vida</b> y <b>100 de energía</b> (recupera 25 por segundo tras 1 s sin gastarla). La honda tiene munición ilimitada.</p>
+
+      <h3 class="subh">Armas cuerpo a cuerpo</h3>
+      <table class="tabla">
+        <thead><tr><th>Arma</th><th>Daño ligero / pesado</th><th>Ventaja</th><th>Costo</th><th>Ideal contra</th></tr></thead>
+        <tbody>
+          <tr><td>Macana</td><td>12 / 30</td><td>Equilibrada y rápida</td><td>Sin especialidad</td><td>Infantería</td></tr>
+          <tr><td>Champi</td><td>16 / 45</td><td>El pesado rompe armadura</td><td>Lenta</td><td>Pizarro, rodeleros</td></tr>
+          <tr><td>Chuqui</td><td>10 / 28</td><td>Doble alcance; se arroja con I + K y se recupera</td><td>Débil a quemarropa</td><td>Jinetes</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="subh">Proyectiles de honda</h3>
+      <table class="tabla">
+        <thead><tr><th>Proyectil</th><th>Daño</th><th>Efecto</th><th>Ideal contra</th></tr></thead>
+        <tbody>
+          <tr><td>Piedra de río</td><td>8</td><td>Cadencia alta</td><td>Uso general, perros</td></tr>
+          <tr><td>Piedra ardiente</td><td>6 + 6 quemadura</td><td>Incendia pólvora, cuerdas y madera</td><td>Bergantines, barriles</td></tr>
+          <tr><td>Ayllu (boleadora)</td><td>4</td><td>Inmoviliza 2 s; recarga de 5 s</td><td>Caballos y enemigos veloces</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="subh">Armaduras: tres ranuras (tocado, torso y escudo)</h3>
+      <table class="tabla">
+        <thead><tr><th>Conjunto</th><th>Reducción por pieza</th><th>Bono de conjunto</th><th>Costo</th></tr></thead>
+        <tbody>
+          <tr><td>Guerrero de algodón</td><td>Proyectil 10 % / Corte 20 % / Impacto 10 %</td><td>Energía +20 % de recuperación</td><td>Se quema: +25 % daño de fuego</td></tr>
+          <tr><td>Guardián de chonta</td><td>Impacto 15 % / Corte 15 % / Proyectil 25 %</td><td>Bloqueo del 80 % en vez del 60 %</td><td>Rodar cuesta 35 de energía</td></tr>
+          <tr><td>Caminante de la puna</td><td>Frío 25 % / Frío 35 % / Impacto 15 %</td><td>Inmune a resbalar en hielo</td><td>Velocidad −10 %</td></tr>
+          <tr><td>Sombra de la selva</td><td>Fuego 15 % / Veneno 40 % / Fuego 15 %</td><td>Nado +30 % y menor detección</td><td>Corte: +15 % de daño</td></tr>
+        </tbody>
+      </table>
+      <p class="nota">Mezcla libre: se suman reducciones del mismo tipo con tope del 60 %. Primero se aplica la armadura (incluidas sus penalizaciones) y después el bloqueo. La <b>forja</b> sube armas y piezas de nivel 1 a 3 con bronce y sellos de jefe: cada nivel de arma da +15 % de daño y cada nivel de pieza, +5 puntos de reducción. Cada arma admite 1 <b>illa</b>: Puma (+15 % por la espalda), Cóndor (planeo corto) o Serpiente (el desvío recupera 20 de energía).</p>
+
+      <h3 class="subh">Envíos del Tahuantinsuyo · cartas de refuerzo</h3>
+      <table class="tabla">
+        <thead><tr><th>Carta</th><th>Efecto</th><th>Situación útil</th><th>Se obtiene</th></tr></thead>
+        <tbody>
+          <tr><td>Ración del tambo</td><td>Recupera 50 de vida</td><td>Error en un tramo difícil</td><td>Inicial</td></tr>
+          <tr><td>Honderos aliados</td><td>3 aliados disparan durante 10 s</td><td>Oleadas y torres</td><td>Inicial</td></tr>
+          <tr><td>Chasqui veloz</td><td>+30 % de velocidad por 12 s</td><td>Persecuciones</td><td>Inicial</td></tr>
+          <tr><td>Galga</td><td>Avalancha: 60 de daño en el suelo (mitad a jefes)</td><td>Formaciones cerradas</td><td>Nivel 1</td></tr>
+          <tr><td>Manto de la puna</td><td>Anula frío y congelamiento por 30 s</td><td>Ventiscas y Almagro</td><td>Quipu del nivel 1</td></tr>
+          <tr><td>Niebla de la montaña</td><td>Enemigos pierden puntería 8 s; aturde perros 3 s</td><td>Arcabuceros y ballestas</td><td>Nivel 2</td></tr>
+          <tr><td>Balseros aliados</td><td>Crea 3 balsas durante 20 s</td><td>Ríos y bergantines</td><td>Quipu del nivel 2</td></tr>
+          <tr><td>Pututu de guerra</td><td>+30 % de daño por 10 s</td><td>Fase final de un jefe</td><td>Nivel 4</td></tr>
+        </tbody>
+      </table>
+      <p class="nota">Los chasquis llevan el pedido a los pueblos aliados. Cada carta se usa una vez por nivel, no cuesta recursos y vuelve a estar disponible en el siguiente. La colección crece al vencer jefes y hallar quipus ocultos.</p>
+    </div>
+  </section>
+
+  <section id="elenco">
+    <div class="panel">
+      <h2><b>05</b> · Enemigos y jefes</h2>
+      <h3 class="subh">Enemigos comunes</h3>
+      <table class="tabla">
+        <thead><tr><th>Enemigo</th><th>Comportamiento</th><th>Vida</th><th>Daño</th><th>Respuesta</th></tr></thead>
+        <tbody>
+          <tr><td>Rodelero</td><td>Avanza cubierto; ataca tras alzar la espada 0,5 s</td><td>40</td><td>15 corte</td><td>Pesado o atacar por detrás</td></tr>
+          <tr><td>Ballestero</td><td>Mantiene distancia; apunta 0,8 s y dispara en línea recta</td><td>25</td><td>12 proyectil</td><td>Desviar o acercarse rodando</td></tr>
+          <tr><td>Arcabucero</td><td>Enciende mecha 1,5 s, dispara y recarga 3 s</td><td>30</td><td>30 proyectil</td><td>Cubrirse y atacar en la recarga</td></tr>
+          <tr><td>Perro de guerra</td><td>Detecta a 8 tiles; gruñe 0,4 s y salta</td><td>20</td><td>12 corte</td><td>Piedra de río o golpe en el aire</td></tr>
+          <tr><td>Jinete</td><td>Carga de borde a borde tras relinchar 1 s</td><td>70</td><td>25 impacto</td><td>Saltar, usar ayllu o chuqui</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="subh">Los cinco capitanes</h3>
+      <table class="tabla">
+        <thead><tr><th>Jefe</th><th>Habilidades (anuncio)</th><th>Debilidad</th><th>Equipo recomendado</th></tr></thead>
+        <tbody>
+          <tr><td>Pedro de Candía <span class="badge jefe">Tutorial</span></td><td>Cañonazo (marca 1,2 s), mecha con barriles; fase 2: doble disparo</td><td>3 s expuesto al recargar; barriles explotan con fuego</td><td>Chonta + macana + piedra ardiente</td></tr>
+          <tr><td>Diego de Almagro</td><td>Estocada helada (0,5 s), alud (1 s); fase 2: ventisca que congela</td><td>Las rocas que provoca pueden aturdirlo</td><td>Puna + macana + Manto de la puna</td></tr>
+          <tr><td>Francisco de Orellana</td><td>Andanada (0,8 s), garfio (0,6 s); fase 2: incendia plataformas</td><td>Las velas arden y lo obligan a bajar</td><td>Selva + chuqui + ardiente + Balseros</td></tr>
+          <tr><td>Francisco Pizarro</td><td>Carga a caballo (1 s), tajo triple (0,4 s); fase 2: arcabuceros</td><td>El ayllu derriba al caballo; el champi rompe la coraza</td><td>Algodón + champi + ayllu + Niebla</td></tr>
+          <tr><td>Cristóbal Colón <span class="badge jefe">Final</span></td><td>Fase 1 cañones (1 s), fase 2 tormenta y rayos (0,8 s), fase 3 «Mapa del mundo»</td><td>Punto débil por fase: pólvora, mástil y brújula dorada</td><td>Libre: examen de todo lo aprendido</td></tr>
+        </tbody>
+      </table>
+      <p class="nota">Elenco ampliable fuera del MVP: Hernando de Soto, Sebastián de Benalcázar (con Rumiñahui como aliado) y Pedro de Alvarado.</p>
+    </div>
+  </section>
+
   <section id="caracteristicas">
-    <h2><b>02</b> · Características principales</h2>
+    <h2><b>06</b> · Características principales</h2>
     <div class="cards">
       <div class="card"><span class="num">01</span><h3>Prepararse es combatir</h3><p>Elige arma, armadura y hasta 3 cartas antes de entrar. Ninguna combinación es obligatoria: la correcta solo da ventaja.</p></div>
       <div class="card"><span class="num">02</span><h3>Agilidad contra acero</h3><p>Salto variable, cornisas, rodar con invulnerabilidad y apuntado libre en 8 direcciones con la honda.</p></div>
@@ -271,7 +453,7 @@
 
   <section id="controles">
     <div class="panel">
-      <h2><b>03</b> · Controles</h2>
+      <h2><b>07</b> · Controles</h2>
       <div class="controles">
         <div class="ctrl"><span class="tecla">A / D</span> Moverse</div>
         <div class="ctrl"><span class="tecla">ESPACIO</span> Saltar (mantén para más altura)</div>
@@ -291,7 +473,7 @@
 
   <section id="legal">
     <div class="panel">
-      <h2><b>04</b> · Legal y ético</h2>
+      <h2><b>08</b> · Legal y ético</h2>
       <div class="legal-grid">
         <div class="rating">
           <strong>CLASIFICACIÓN E</strong>
